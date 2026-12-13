@@ -1,0 +1,140 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grassclaw/markframe/main/spec.schema.json",
+  "extends": "../theme.json",
+  "attribution": false,
+  "divider": true,
+  "hero": {
+    "wordmark": "twister",
+    "eyebrow": "NETSTAR LABS  ·  TYPOSQUAT GENERATOR",
+    "headline": [
+      "Permute brand labels,",
+      "zero external deps."
+    ],
+    "headline_second_accent": "cyan",
+    "subtitle": "Generate single-edit typosquats, homoglyphs, bitsquats, and opt-in multi-edit combosquats in pure Go — network-free sibling to snare.",
+    "chips": [
+      { "label": "Go 1.25+", "accent": "cyan" },
+      { "label": "0 External Deps", "accent": "teal" },
+      { "label": "16+ Fuzzers", "accent": "blue" },
+      { "label": "Apache-2.0", "accent": "violet" }
+    ],
+    "schematic": {
+      "title": "FUZZ FAN-OUT",
+      "left": { "title": "SEED", "sub": "label" },
+      "center": { "title": "FUZZERS", "sub1": "12 core + TLD", "sub2": "4 v0.2 opt-in" },
+      "right": { "title": "VARIANTS", "sub": "sorted" },
+      "status": "round-trip verified against snare",
+      "status_accent": "teal"
+    }
+  },
+  "nav": [
+    { "label": "Quick Start", "url": "#quick-start", "accent": "cyan" },
+    { "label": "Documentation", "url": "#documentation", "accent": "blue" },
+    { "label": "Layout", "url": "#layout", "accent": "teal" },
+    { "label": "Notes", "url": "#notes", "accent": "violet" },
+    { "label": "Diff Harness", "url": "diff/README.md", "accent": "amber" }
+  ],
+  "cards": [
+    {
+      "eyebrow": "12 CORE FUZZERS  ·  DIST-1",
+      "title": "Clean Generate <-> Detect Parity",
+      "accent": "cyan",
+      "url": "#quick-start",
+      "lines": "Omission, repetition, transposition, QWERTY, homoglyph, leet, bitsquatting, and tld-swap with exact EditCount tags.",
+      "footer": "FUZZERS.GO  ·  DIFF/ HARNESS"
+    },
+    {
+      "eyebrow": "V0.2 OPT-IN  ·  MULTI-EDIT",
+      "title": "Combosquats & Homophones",
+      "accent": "teal",
+      "url": "#layout",
+      "lines": "Opt-in combosquat words, aggressive multi-substitution, multi-character homoglyphs (rn->m), and homophones (ph<->f).",
+      "footer": "EXTENDED.GO  ·  TABLES.GO"
+    }
+  ],
+  "blocks": {
+    "twister-pipeline": {
+      "type": "diagram",
+      "variant": "schematic",
+      "title": "TWISTER PERMUTATION PIPELINE",
+      "meta": "12 CORE + TLD-SWAP + 4 OPT-IN EXTENDED FUZZERS",
+      "caption": "FIG 1 — SEED LABEL THROUGH SELECTED FUZZERS, DEDUPLICATION, AND SORTED VARIANT OUTPUT",
+      "nodes": [
+        {
+          "title": "SEED",
+          "sub1": "registrable",
+          "sub2": "brand label",
+          "accent": "cyan",
+          "arrow_label": "FAN"
+        },
+        {
+          "title": "FUZZERS",
+          "sub1": "12 dist-1 core",
+          "sub2": "+4 v0.2 opt-in",
+          "accent": "blue",
+          "highlight": true,
+          "arrow_label": "DEDUP"
+        },
+        {
+          "title": "FILTER",
+          "sub1": "drop seed",
+          "sub2": "sort by name",
+          "accent": "violet",
+          "arrow_label": "EMIT"
+        },
+        {
+          "title": "VARIANTS",
+          "sub1": "Name + Fuzzer",
+          "sub2": "+ EditCount",
+          "accent": "teal"
+        }
+      ],
+      "status": "pure generation, network-free · verified round-trip against netstar-labs/snare",
+      "status_accent": "teal"
+    },
+    "sec-quickstart": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "quick-start",
+      "index": "01",
+      "eyebrow": "GO LIBRARY & CLI",
+      "title": "Quick Start",
+      "meta": "APP/TWISTER · PERMUTE",
+      "accent": "cyan"
+    },
+    "sec-docs": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "documentation",
+      "index": "02",
+      "eyebrow": "GUIDES & EXAMPLES",
+      "title": "Documentation",
+      "meta": "DOCS/ + EXAMPLE/",
+      "accent": "blue"
+    },
+    "sec-layout": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "layout",
+      "index": "03",
+      "eyebrow": "SOURCE MAP",
+      "title": "Layout",
+      "meta": "TWISTER · FUZZERS · EXTENDED · DIFF",
+      "accent": "teal"
+    },
+    "sec-notes": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "notes",
+      "index": "04",
+      "eyebrow": "SCOPE & BUILD",
+      "title": "Notes",
+      "meta": "NETWORK-FREE · GOWORK=OFF",
+      "accent": "violet"
+    }
+  }
+}

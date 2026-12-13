@@ -1,4 +1,23 @@
-# twister
+<!-- markframe:start -->
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/hero.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/hero-light.svg"/><img src="./brand/readme/hero.svg" width="100%" alt="twister -- Permute brand labels, zero external deps."/></picture>
+</p>
+
+<p align="center">
+  <a href="#quick-start"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-quick-start.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-quick-start-light.svg"/><img src="./brand/readme/nav-quick-start.svg" alt="Quick Start"/></picture></a>&nbsp;
+  <a href="#documentation"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-documentation.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-documentation-light.svg"/><img src="./brand/readme/nav-documentation.svg" alt="Documentation"/></picture></a>&nbsp;
+  <a href="#layout"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-layout.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-layout-light.svg"/><img src="./brand/readme/nav-layout.svg" alt="Layout"/></picture></a>&nbsp;
+  <a href="#notes"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-notes.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-notes-light.svg"/><img src="./brand/readme/nav-notes.svg" alt="Notes"/></picture></a>&nbsp;
+  <a href="diff/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-diff-harness.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-diff-harness-light.svg"/><img src="./brand/readme/nav-diff-harness.svg" alt="Diff Harness"/></picture></a>
+</p>
+
+<p align="center">
+  <a href="#quick-start"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/card-clean-generate-detect-parity.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/card-clean-generate-detect-parity-light.svg"/><img src="./brand/readme/card-clean-generate-detect-parity.svg" width="48.8%" alt="Clean Generate &lt;-&gt; Detect Parity"/></picture></a>&nbsp;
+  <a href="#layout"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/card-combosquats-homophones.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/card-combosquats-homophones-light.svg"/><img src="./brand/readme/card-combosquats-homophones.svg" width="48.8%" alt="Combosquats &amp; Homophones"/></picture></a>
+</p>
+
+---
+<!-- markframe:end -->
 
 Typosquat **permutation generation** for Go — **hand it a label and it enumerates
 the look-alikes a squatter might register**, pure standard library, no
@@ -6,12 +25,11 @@ dependencies. It is the counter to the sibling `snare`: where `snare` *detects* 
 near-miss, twister *generates* the candidates. snare ↔ twister, detect ↔ generate —
 the same edit-distance space, walked in opposite directions.
 
-```
-seed label ─▶ PermuteWith ─▶ fan out over fuzzers ─▶ dedup + drop seed ─▶ sort ─▶ []Variant
-                              │                                                    │
-   omission · repetition · transposition · replacement · insertion · addition     ▼
-   hyphenation · subdomain · vowel-swap · homoglyph · leet · bitsquatting · tld-swap  {Name, Fuzzer, EditCount}
-```
+<!-- markframe:block:twister-pipeline:start -->
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/diagram-twister-pipeline.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/diagram-twister-pipeline-light.svg"/><img src="./brand/readme/diagram-twister-pipeline.svg" width="100%" alt="TWISTER PERMUTATION PIPELINE -- SEED → FUZZERS → FILTER → VARIANTS"/></picture>
+</p>
+<!-- markframe:block:twister-pipeline:end -->
 
 Every edit-based fuzzer makes exactly one edit, so each variant is one
 Damerau-Levenshtein step from the seed — and `snare` detects it as a near-miss, a
@@ -36,7 +54,12 @@ twister.PermuteWith("corn", twister.Options{Fuzzers: []string{"multi-homoglyph",
 // → com (rn→m, EditCount 2) · korn (c→k, EditCount 1)
 ```
 
-## Quick start
+<!-- markframe:block:sec-quickstart:start -->
+<a id="quick-start"></a>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/section-sec-quickstart.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/section-sec-quickstart-light.svg"/><img src="./brand/readme/section-sec-quickstart.svg" width="100%" alt="01 -- Quick Start"/></picture>
+</p>
+<!-- markframe:block:sec-quickstart:end -->
 
 ```go
 for _, v := range twister.Permute("paypal") {
@@ -57,7 +80,12 @@ go run ./app/twister permute -words login,secure -maxedits 2 paypal   # combosqu
 printf 'paypal\ngoogle\n' | go run ./app/twister permute -tld com,net
 ```
 
-## Documentation
+<!-- markframe:block:sec-docs:start -->
+<a id="documentation"></a>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/section-sec-docs.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/section-sec-docs-light.svg"/><img src="./brand/readme/section-sec-docs.svg" width="100%" alt="02 -- Documentation"/></picture>
+</p>
+<!-- markframe:block:sec-docs:end -->
 
 - **Start here** — [docs/introduction.md](docs/introduction.md) ·
   [docs/executive-summary.md](docs/executive-summary.md)
@@ -65,7 +93,12 @@ printf 'paypal\ngoogle\n' | go run ./app/twister permute -tld com,net
 - **Operations** — [docs/userguide.md](docs/userguide.md)
 - **Examples** — [example/README.md](example/README.md)
 
-## Layout
+<!-- markframe:block:sec-layout:start -->
+<a id="layout"></a>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/section-sec-layout.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/section-sec-layout-light.svg"/><img src="./brand/readme/section-sec-layout.svg" width="100%" alt="03 -- Layout"/></picture>
+</p>
+<!-- markframe:block:sec-layout:end -->
 
 | File | Purpose |
 |---|---|
@@ -77,7 +110,12 @@ printf 'paypal\ngoogle\n' | go run ./app/twister permute -tld com,net
 | [app/twister/](app/twister/main.go) | the CLI — `permute` · `version` |
 | [diff/](diff/README.md) | the twister ↔ snare differential harness (nested module, keeps the root zero-dep) |
 
-## Notes
+<!-- markframe:block:sec-notes:start -->
+<a id="notes"></a>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/section-sec-notes.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/section-sec-notes-light.svg"/><img src="./brand/readme/section-sec-notes.svg" width="100%" alt="04 -- Notes"/></picture>
+</p>
+<!-- markframe:block:sec-notes:end -->
 
 - Go module `github.com/netstar-labs/twister`. **Standard library only** — no
   dependencies. Build standalone with `GOWORK=off`. The data-backed fuzzers use
@@ -88,3 +126,11 @@ printf 'paypal\ngoogle\n' | go run ./app/twister permute -tld com,net
 - **Pure generation, network-free.** No resolution, registration, scoring, or
   enrichment — that networked half is a consumer's job; see
   [docs/architecture.md](docs/architecture.md) § "Deliberately out (YAGNI)".
+
+---
+
+<div align="center">
+
+<sub>Visual modules rendered with [markframe](https://github.com/grassclaw/markframe)</sub>
+
+</div>
